@@ -274,9 +274,32 @@
       "markdownDescription": "**`boolean | {enabled: boolean}`** Show the VCS file path (\"Edit on GitHub\" link) in the page header."
     },
     "mtimes": {
-      "$ref": "#/definitions/Toggleable",
+      "oneOf": [
+        {
+          "type": "boolean",
+          "markdownDescription": "**`boolean`**"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "markdownDescription": "**`boolean`**"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483,
+              "description": "Total time for Arcadia modification history queries, including all scopes and retries. Defaults to 30 seconds.",
+              "markdownDescription": "**`integer`** Total time in seconds for Arcadia modification history queries, including all scopes and retries. Defaults to 30."
+            }
+          },
+          "additionalProperties": false,
+          "markdownDescription": "**`{enabled, timeoutSeconds}`**"
+        }
+      ],
       "description": "Collect file modification timestamps from VCS.",
-      "markdownDescription": "**`boolean | {enabled: boolean}`** Collect file modification timestamps from VCS for the \"Last updated\" footer."
+      "markdownDescription": "**`boolean | object`** Collect file modification timestamps from VCS for the \"Last updated\" footer. The object can enable or disable collection and set the Arcadia history timeout."
     },
     "authors": {
       "oneOf": [
