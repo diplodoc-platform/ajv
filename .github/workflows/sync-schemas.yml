@@ -1,6 +1,6 @@
 name: Sync schemas
 
-# Regenerate src/json/*.json from src/yaml/*.yaml on every pull request and
+# Regenerate src/json/*.json from src/yaml/*.yaml on contributor pull requests and
 # commit the result back to the PR branch, so contributors only ever edit YAML.
 
 on:
@@ -11,7 +11,27 @@ permissions:
   contents: write
 
 jobs:
+  verify-dependency-schemas:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' || startsWith(github.head_ref, 'codex/dependency-group-')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: diplodoc-platform/setup-node-action@v1
+        with:
+          node-version: ${{ vars.NODE_VERSION || '24' }}
+      - run: npm run build:schemas
+      - name: Require unchanged generated schemas
+        run: |
+          status=$(git status --porcelain --untracked-files=all -- src/json)
+          test -z "$status"
+
   sync:
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && !startsWith(github.head_ref, 'codex/dependency-group-')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PR branch
