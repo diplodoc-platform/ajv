@@ -127,6 +127,20 @@ properties:
       **`string | string[]`** Additional TLDs recognized by the linkify plugin as auto-link candidates.
 
       Example: `['.internal', '.corp']`
+  allow:
+    type: array
+    items:
+      type: string
+      markdownDescription: '**`string`**'
+    description: Only include paths matching these glob patterns in the build.
+    markdownDescription: |-
+      **`string[]`** Only include files and directories matching these glob patterns in the build.
+
+      ```yaml
+      allow:
+        - draft/
+        - aa/*
+      ```
   ignore:
     type: array
     items:
