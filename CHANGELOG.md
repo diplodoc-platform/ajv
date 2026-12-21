@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.16.0](https://github.com/diplodoc-platform/ajv/compare/v0.15.0...v0.16.0) (2026-12-21)
+
+
+### Features
+
+* **toc:** describe agent-only page visibility DOCSTOOLS-6733 ([7750a6f](https://github.com/diplodoc-platform/ajv/commit/7750a6fb493f61bfb51be0dcd5f44dab10d416ad))
+* **yfm:** add allow patterns to the build configuration schema ([#102](https://github.com/diplodoc-platform/ajv/issues/102)) ([2919f0a](https://github.com/diplodoc-platform/ajv/commit/2919f0a578d15c12979fda8e859865a391abf305))
+
+
+### Bug Fixes
+
+* **schema:** describe manual article dates DOCSTOOLS-7096 ([b418e95](https://github.com/diplodoc-platform/ajv/commit/b418e951b3d2490b7bd6ef1d31932e527bda1df6))
+
 ## [0.15.0](https://github.com/diplodoc-platform/ajv/compare/v0.14.0...v0.15.0) (2026-11-12)
 
 
