@@ -21,6 +21,16 @@ describe('SVG entity limit configuration', () => {
     });
 });
 
+describe('search results navigation', () => {
+    it.each([true, false])('accepts showPageNavigation set to %s', (showPageNavigation) => {
+        expect(validate({search: {provider: 'local', showPageNavigation}})).toBe(true);
+    });
+
+    it.each(['true', 1, null])('rejects non-boolean value %j', (showPageNavigation) => {
+        expect(validate({search: {provider: 'local', showPageNavigation}})).toBe(false);
+    });
+});
+
 describe('external HTTP search configuration', () => {
     it('accepts an endpoint and public query options', () => {
         expect(

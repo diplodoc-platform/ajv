@@ -1212,6 +1212,11 @@ definitions:
       enabled:
         type: boolean
         markdownDescription: '**`boolean`** Enable or disable the search feature.'
+      showPageNavigation:
+        type: boolean
+        default: false
+        description: Show the root TOC logo and header on the search results page.
+        markdownDescription: '**`boolean`** Show the root TOC logo and header on the search results page. Disabled by default.'
       provider:
         type: string
         enum:
