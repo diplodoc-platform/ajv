@@ -333,6 +333,40 @@
           "markdownDescription": "**`boolean`** Exclude this page and all descendant pages from search indexes and generated LLM indexes.",
           "description": "Exclude this page and all descendant pages from indexes."
         },
+        "searchGroup": {
+          "description": "Group this item and its descendants under a guide in local search.",
+          "markdownDescription": "**`true | {title: string}`** Group pages under a guide in local search suggestions and results.\nUse `true` to use the item's `name`, or set `title` for a custom label.\nAn unnamed include requires an explicit title. A nested group overrides its parent.",
+          "oneOf": [
+            {
+              "const": true
+            },
+            {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "translate": "text",
+                  "description": "Guide name displayed in the local search filter."
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "defaultSnippets": [
+            {
+              "label": "Use the item name",
+              "body": true
+            },
+            {
+              "label": "Set a guide title",
+              "body": {
+                "title": "${1:User guide}"
+              }
+            }
+          ]
+        },
         "analyticsEvents": {
           "oneOf": [
             {
@@ -384,6 +418,23 @@
         "include": {
           "description": "Include directive to merge another toc.yaml.",
           "markdownDescription": "**`Include`** Directive to include another `toc.yaml` into this navigation tree.\n\n```yaml\n- include:\n    path: ../shared/toc.yaml\n    mode: merge # link | merge | root_merge\n```"
+        }
+      },
+      "if": {
+        "required": ["searchGroup"],
+        "properties": {
+          "searchGroup": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          }
         }
       },
       "oneOf": [

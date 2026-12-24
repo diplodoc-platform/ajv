@@ -144,3 +144,53 @@ describe('toc noIndex', () => {
         expect(validate({items: [{name: 'Page', href: 'page.md', noIndex}]})).toBe(false);
     });
 });
+
+describe('toc search groups', () => {
+    const ajv = new Ajv({strict: false, allowUnionTypes: true});
+    addFormats(ajv);
+    const validate = ajv.compile(schemas.tocSchemaJson);
+    const include = {path: 'guide/toc.yaml', mode: 'link'};
+
+    it('accepts named groups, nested overrides and explicit titles on inline includes', () => {
+        expect(
+            validate({
+                items: [
+                    {
+                        name: 'Mail',
+                        searchGroup: true,
+                        items: [
+                            {href: 'intro.md'},
+                            {href: 'api.md', searchGroup: {title: 'Mail API'}},
+                        ],
+                    },
+                    {name: 'Disk', include, searchGroup: true},
+                    {include, searchGroup: {title: '{{product}} support'}},
+                ],
+            }),
+        ).toBe(true);
+    });
+
+    it('requires a non-blank item name when using searchGroup: true', () => {
+        expect(validate({items: [{include, searchGroup: true}]})).toBe(false);
+        expect(validate({items: [{name: '  ', href: 'page.md', searchGroup: true}]})).toBe(false);
+    });
+
+    it.each([
+        false,
+        'true',
+        null,
+        1,
+        [],
+        {},
+        {title: ''},
+        {title: ' '},
+        {title: 1},
+        {title: 'A', id: 'a'},
+    ])('rejects invalid searchGroup %j', (searchGroup) => {
+        expect(validate({items: [{name: 'Guide', href: 'page.md', searchGroup}]})).toBe(false);
+    });
+
+    it('rejects searchGroup at the TOC root', () => {
+        expect(validate({searchGroup: {title: 'Guide'}})).toBe(false);
+    });
+});
