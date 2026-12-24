@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0](https://github.com/diplodoc-platform/ajv/compare/v0.16.0...v0.17.0) (2026-12-24)
+
+
+### Features
+
+* **schema:** support local search groups on TOC items ([7fe9efd](https://github.com/diplodoc-platform/ajv/commit/7fe9efd3f116d25437f33cee07d6226d6abeab71))
+* **schema:** support search results page navigation ([7fd5872](https://github.com/diplodoc-platform/ajv/commit/7fd58725a6dec322c83042378a1a3538eae0015f))
+
 ## [0.16.0](https://github.com/diplodoc-platform/ajv/compare/v0.15.0...v0.16.0) (2026-12-21)
 
 
