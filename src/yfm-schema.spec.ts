@@ -9,6 +9,30 @@ const ajv = new Ajv({strict: false, allowUnionTypes: true});
 addFormats(ajv);
 const validate = ajv.compile(yfmSchemaJson);
 
+describe('modification time configuration', () => {
+    it.each([
+        true,
+        false,
+        {},
+        {enabled: true},
+        {enabled: false},
+        {timeoutSeconds: 90},
+        {enabled: true, timeoutSeconds: 1},
+        {timeoutSeconds: 2147483},
+    ])('accepts mtimes: %j', (mtimes) => {
+        expect(validate({mtimes})).toBe(true);
+    });
+
+    it.each([0, -1, 1.5, '90', true, null, 2147484])('rejects timeoutSeconds: %j', (value) => {
+        expect(validate({mtimes: {timeoutSeconds: value}})).toBe(false);
+    });
+
+    it('rejects unknown fields and keeps the timeout specific to mtimes', () => {
+        expect(validate({mtimes: {timeoutSecond: 90}})).toBe(false);
+        expect(validate({vcsPath: {timeoutSeconds: 90}})).toBe(false);
+    });
+});
+
 describe('SVG entity limit configuration', () => {
     it('keeps YAML and generated JSON in sync', () => {
         expect(load(yfmSchemaYaml)).toEqual(yfmSchemaJson);
